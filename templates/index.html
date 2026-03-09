@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>GenAI Chat Assistant</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+
+<h2>GenAI Assistant</h2>
+
+<div id="chatbox"></div>
+
+<input id="userInput" placeholder="Ask something...">
+<button onclick="sendMessage()">Send</button>
+
+<script>
+
+async function sendMessage(){
+
+let input = document.getElementById("userInput").value
+
+let response = await fetch("/chat",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({message:input})
+})
+
+let data = await response.json()
+
+document.getElementById("chatbox").innerHTML +=
+"<p><b>You:</b> "+input+"</p>"
+
+document.getElementById("chatbox").innerHTML +=
+"<p><b>Bot:</b> "+data.response+"</p>"
+
+document.getElementById("userInput").value = ""
+
+}
+
+</script>
+
+</body>
+</html>
